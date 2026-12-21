@@ -43,10 +43,26 @@ class CityController extends Controller
 
     public function destroy(City $city)
     {
-    abort_if($city->districts()->exists(), 409, 'City still has districts.');
+        abort_if($city->districts()->exists(), 409, 'City still has districts.');
 
-    $city->delete();
+        $city->delete();
 
-    return response()->noContent();
+        return response()->noContent();
+    }
+
+    public function restore(int $id)
+    {
+        $city = City::onlyTrashed()->findOrFail($id);
+
+        $provinceDeleted = Province::withTrashed()
+            ->whereKey($city->province_id)
+            ->whereNotNull('deleted_at')
+            ->exists();
+
+        abort_if($provinceDeleted, 409, 'Province is deleted.');
+
+        $city->restore();
+
+        return new CityResource($city->fresh());
     }
 }
