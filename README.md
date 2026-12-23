@@ -53,3 +53,37 @@ php artisan key:generate
 php artisan migrate:fresh --seed
 php artisan serve
 ```
+## Tugas 3: JWT dan Hak Akses
+
+### Akun uji
+
+| Email | Password | Role |
+|---|---|---|
+| admin@example.com | admin123 | admin |
+| operator@example.com | operator123 | operator |
+| user@example.com | user123 | user |
+
+### Hak akses
+
+| Endpoint | Tanpa token | user | operator | admin |
+|---|---|---|---|---|
+| GET semua endpoint provinces, cities, districts | 401 | 200 | 200 | 200 |
+| POST, PUT, PATCH, DELETE /api/provinces | 401 | 403 | 403 | boleh |
+| POST, PUT, PATCH, DELETE /api/cities dan /api/districts | 401 | 403 | boleh | boleh |
+| POST /api/cities/{id}/restore dan /api/districts/{id}/restore | 401 | 403 | 403 | boleh |
+
+Gate: `manage-provinces` (admin), `manage-regions` (admin dan operator), `restore-regions` (admin).
+
+### Contoh respons restore
+
+Berhasil (200), `POST /api/cities/5/restore` dengan token admin:
+
+```json
+{"data":{"id":11,"province_id":3,"code":"99.02","name":"Kota uji coba","created_at":"2026-12-23T10:27:29.000000Z","updated_at":"2026-12-23T10:42:35.000000Z"}}
+```
+
+Ditolak (409), restore kota yang provinsinya sudah dihapus:
+
+```json
+{ "message": "Province is deleted." }
+```
