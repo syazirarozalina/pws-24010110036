@@ -87,3 +87,14 @@ Ditolak (409), restore kota yang provinsinya sudah dihapus:
 ```json
 { "message": "Province is deleted." }
 ```
+
+## Tugas 4: Audit Log, Dokumentasi OpenAPI, dan Pengujian Otomatis
+
+### Ringkasan Implementasi
+- **Audit Log (`config/logging.php` & `app/Observers/AuditObserver.php`):** Channel `audit` menggunakan driver `daily` dengan `JsonFormatter` dan retensi `LOG_AUDIT_DAYS` (default 90 hari), dipasang pada `Province`, `City`, dan `District` melalui `#[ObservedBy(AuditObserver::class)]`, serta `WithoutModelEvents` pada seeder wilayah[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span).
+- **Dokumentasi API (`config/scramble.php` & `api.json`):** Dokumentasi endpoint wilayah di `/docs/api` sudah diekspor ke `api.json` di root project (termasuk status `201`, parameter `page`, respons `409`/`404`, serta hak akses `admin`, `operator`, dan `user`)[span_5](start_span)[span_5](end_span)[span_6](start_span)[span_6](end_span).
+- **Pengujian Otomatis (`tests/Feature/`):** `AuditLogTest`, `CityApiTest`, `DistrictApiTest`, dan `RestoreTest` berjalan hijau bersama `php artisan test` (14 passed, 21 assertions)[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span).
+
+### Contoh Baris Audit Log (`city.updated`)
+```json
+{"message":"city.updated","context":{"user_id":2,"id":15,"changes":{"name":{"old":"Mataram","new":"Kota Mataram"}}},"level_name":"INFO","datetime":"2026-12-27T10:15:02.120511+00:00","extra":{"request_id":"6f0c1f0e-0000-0000-0000-000000000000"}}
