@@ -73,6 +73,13 @@ return [
             'replace_placeholders' => true,
         ],
 
+        'audit' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/audit.log'),
+            'formatter' => \Monolog\Formatter\JsonFormatter::class,
+            'days' => env('LOG_AUDIT_DAYS', 90),
+        ],
+
         'monthly' => [
             'driver' => 'monthly',
             'path' => storage_path('logs/laravel.log'),
