@@ -97,4 +97,4 @@ Ditolak (409), restore kota yang provinsinya sudah dihapus:
 
 ### Contoh Baris Audit Log (`city.updated`)
 ```json
-{"message":"city.updated","context":{"user_id":2,"id":15,"changes":{"name":{"old":"Mataram","new":"Kota Mataram"}}},"level_name":"INFO","datetime":"2026-12-27T10:15:02.120511+00:00","extra":{"request_id":"6f0c1f0e-0000-0000-0000-000000000000"}}
+{"message":"city.updated","context":{"user_id":2,"id":15,"changes":{"name":{"old":"Mataram","new":"Kota Mataram"}}},"level_name":"INFO","datetime":"2026-12-27T10:15:02.120511+00:00","extra":{"request_id":"6f0c1f0e-0000-0000-0000-000000000000"}}<img width="1552" height="756" alt="Bukti Pengujian" src="https://github.com/user-attachments/assets/98461116-3a5c-4279-9c48-1eee6023a7f1" />
